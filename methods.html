@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methods · Oscar Arias Espinoza</title>
+<meta name="description" content="Methods used by Oscar Arias Espinoza: spatial analysis and remote sensing, ceramic and material analysis, databases, and collections.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--night:#1E2A44;--deep:#121A2B;--sand:#C8B99E;--sage:#84947E;--ivory:#F5F4EF;--bg:light-dark(#F5F4EF,#121A2B);--card:light-dark(#FFFFFF,#18223A);--line:light-dark(#DDD6C8,#2C3A57);--text:light-dark(#22293A,#E9E6DC);--muted:light-dark(#4A5D78,#A9B6CB);--head:light-dark(var(--night),#E9E6DC);--serif:"EB Garamond",Garamond,Georgia,serif;--sans:Inter,Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+.sky{background:radial-gradient(circle at 81% 24%,rgba(236,206,128,.5) 0,rgba(236,206,128,.16) 3.5%,transparent 9%),radial-gradient(ellipse 60% 70% at 72% 30%,rgba(91,127,184,.45) 0%,transparent 70%),radial-gradient(ellipse 70% 80% at 10% 100%,rgba(62,107,92,.45) 0%,transparent 70%),linear-gradient(175deg,#25385E 0%,var(--night) 55%,var(--deep) 100%)}
+
+/* header (same as home) */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:20px;padding:18px clamp(16px,3vw,40px);color:var(--ivory);transition:background .3s,padding .3s;border-bottom:1px solid rgba(200,185,158,.25)}
+.top.solid{background:rgba(18,26,43,.94);padding-block:12px;backdrop-filter:blur(6px)}
+.brand{font:600 21px var(--serif);font-variant:small-caps;letter-spacing:.08em;text-decoration:none;white-space:nowrap;margin-right:auto}
+.menu{display:flex;gap:clamp(14px,1.8vw,26px);font-size:14px;font-weight:500;white-space:nowrap}
+.menu a{text-decoration:none;padding:10px 0}
+.menu a:hover,.menu a[aria-current=page]{color:var(--sand)}
+.menu a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--sand)}
+.cv{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:20px;background:var(--sand);color:var(--night);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.lang{display:flex;font:500 13px var(--mono)}
+.lang button{min-width:44px;min-height:36px;border:1px solid var(--sand);background:transparent;color:var(--ivory);cursor:pointer;font:inherit}
+.lang button:first-child{border-radius:18px 0 0 18px}.lang button:last-child{border-radius:0 18px 18px 0}
+.lang button[aria-pressed=true]{background:var(--ivory);color:var(--night)}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--sand);border-radius:22px;background:transparent;color:var(--ivory);cursor:pointer}
+@media(max-width:1240px){.burger{display:inline-flex;align-items:center;justify-content:center}.menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:8px clamp(16px,3vw,40px) 18px;background:rgba(18,26,43,.97)}.menu.open{display:flex}.menu a{padding:12px 0;border-bottom:1px solid rgba(200,185,158,.2)}.cv{display:none}}
+
+/* banner */
+.banner{position:relative;color:var(--ivory);padding:clamp(130px,18vh,180px) 20px clamp(56px,8vh,80px)}
+.banner-in{max-width:1180px;margin:0 auto}
+.eyebrow{margin:0 0 10px;font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--sand)}
+.banner h1{margin:0;font:600 clamp(46px,6.4vw,84px)/1 var(--serif);font-variant:small-caps;letter-spacing:.04em}
+.banner .sub{margin:16px 0 0;max-width:720px;font:italic 400 clamp(19px,2vw,24px)/1.35 var(--serif);color:#E4DED0}
+
+/* bio */
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.bio{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,64px);align-items:start;padding:clamp(48px,7vw,88px) 0}
+@media(max-width:820px){.bio{grid-template-columns:1fr}}
+.portrait{margin:0;position:relative;border-radius:8px;overflow:hidden;aspect-ratio:4/5;background:#A99C84}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.bio-text h2,.sec h2{margin:0 0 18px;font:600 clamp(30px,3.4vw,40px)/1.1 var(--serif);color:var(--head)}
+.bio-text p{margin:0 0 18px;font:400 clamp(18px,1.5vw,20px)/1.6 var(--serif)}
+.bio-text p:first-of-type::first-letter{float:left;font:600 3.3em/.8 var(--serif);padding:6px 8px 0 0;color:light-dark(#3D5A80,var(--sand))}
+
+.edu{padding:0 0 clamp(48px,7vw,80px);border-top:1px solid var(--line);padding-top:clamp(36px,5vw,56px)}
+.edu h2{margin:0 0 clamp(24px,4vw,40px);font:600 clamp(30px,3.4vw,40px)/1.1 var(--serif);color:var(--head)}
+.edu-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:32px 40px;text-align:center}
+.uni .logo{height:140px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.uni .logo img{max-height:136px;max-width:260px;object-fit:contain}
+.logo-txt{font:600 22px/1.2 var(--serif);font-variant:small-caps;letter-spacing:.04em;color:var(--head);max-width:260px}
+.uni b{display:block;font:600 15px/1.45 var(--sans);color:var(--text);margin-bottom:4px}
+.uni span{display:block;font-size:14.5px;color:var(--muted);margin-top:4px}
+
+/* archaeology */
+.interests{padding:clamp(48px,7vw,80px) 0 clamp(40px,6vw,64px)}
+.interests .sec-sub{margin-bottom:clamp(20px,3vw,28px)}
+.lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.line{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.line figure{margin:0;aspect-ratio:16/9;overflow:hidden;background:#A99C84;position:relative}
+.line figure img{width:100%;height:100%;object-fit:cover;display:block}
+.line div{padding:clamp(22px,3vw,32px)}
+.line h2{margin:0 0 12px;font:600 clamp(26px,2.6vw,32px)/1.15 var(--serif);color:var(--head)}
+.line p{margin:0;font:400 clamp(17px,1.4vw,19px)/1.6 var(--serif)}
+.cap{position:absolute;left:12px;bottom:10px;margin:0;font:italic 14px/1.3 var(--serif);color:#F5F4EF;text-shadow:0 1px 5px rgba(0,0,0,.8)}
+.sec-h{margin:0 0 8px;font:600 clamp(30px,3.4vw,40px)/1.1 var(--serif);color:var(--head)}
+.sec-sub{margin:0 0 clamp(24px,4vw,36px);color:var(--muted);font-size:16px}
+.projects{border-top:1px solid var(--line);padding:clamp(36px,5vw,56px) 0 clamp(48px,7vw,80px)}
+.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(24px,4vw,40px) 0;border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0;padding-top:0}
+.proj:nth-of-type(even) figure{order:2}
+@media(max-width:820px){.proj{grid-template-columns:1fr}.proj:nth-of-type(even) figure{order:0}}
+.proj figure{margin:0;border-radius:8px;overflow:hidden;aspect-ratio:4/3;background:#A99C84;position:relative}
+.proj figure img{width:100%;height:100%;object-fit:cover;display:block}
+.proj figure{aspect-ratio:auto;background:none;border-radius:0;overflow:visible}
+.proj figure img{aspect-ratio:4/3;height:auto;border-radius:8px;background:#A99C84}
+.proj figure.map img{aspect-ratio:auto;object-fit:contain}
+.proj figure .cap{position:static;margin:8px 2px 0;color:var(--muted);text-shadow:none;font:italic 14px/1.35 var(--serif)}
+.proj .where{margin:0 0 6px;font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:light-dark(#3D5A80,var(--sand))}
+.proj h3{margin:0 0 6px;font:600 clamp(24px,2.4vw,30px)/1.2 var(--serif);color:var(--head)}
+.proj .role{margin:0 0 14px;font-size:15px;color:var(--muted)}
+.proj p.txt a{color:light-dark(#3D5A80,var(--sand));text-underline-offset:3px}
+.proj p.txt{margin:0 0 14px;font:400 clamp(17px,1.4vw,19px)/1.6 var(--serif)}
+.proj .tags{margin-top:4px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;padding-bottom:clamp(48px,7vw,80px)}
+.gallery figure{margin:0}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:8px;background:#A99C84}
+.gallery .cap{position:static;margin:8px 2px 0;color:var(--muted);text-shadow:none;font:italic 15px/1.35 var(--serif)}
+.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:820px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.gallery{grid-template-columns:1fr}}
+.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:8px;overflow:hidden}
+.zoom img{transition:transform .4s}
+.zoom:hover img{transform:scale(1.03)}
+.lb{max-width:none;max-height:none;width:100vw;height:100vh;margin:0;padding:0;border:0;background:rgba(12,17,28,.94);color:#F5F4EF}
+.lb[open]{display:flex;align-items:center;justify-content:center}
+.lb figure{margin:0;max-width:min(92vw,1400px);text-align:center}
+.lb img{max-width:100%;max-height:80vh;border-radius:6px;display:block;margin:0 auto}
+.lb figcaption{margin-top:12px;font:italic 17px/1.4 var(--serif);color:#E4DED0}
+.lb button{position:absolute;background:rgba(245,244,239,.12);color:#F5F4EF;border:1px solid rgba(200,185,158,.5);width:48px;height:48px;border-radius:24px;font-size:28px;line-height:1;cursor:pointer}
+.lb-x{top:18px;right:18px}.lb-p{left:18px;top:50%;transform:translateY(-50%)}.lb-n{right:18px;top:50%;transform:translateY(-50%)}
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;padding-bottom:clamp(48px,7vw,88px)}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:clamp(22px,3vw,32px)}
+.sec h2{font-size:clamp(26px,2.6vw,32px);margin-bottom:14px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:88px 1fr;gap:4px 16px;padding:12px 0;border-top:1px solid var(--line)}
+.tl li:first-child{border-top:0;padding-top:0}
+.tl time{font:500 13px/1.7 var(--mono);color:light-dark(#3D5A80,var(--sand))}
+.tl b{display:block;font:600 17px/1.35 var(--serif);font-size:18px}
+.tl span{display:block;font-size:14.5px;color:var(--muted)}
+.tl i{display:block;margin-top:4px;font:italic 15px/1.45 var(--serif);color:var(--text)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px;padding:0;list-style:none}
+.tags li{padding:5px 12px;border-radius:16px;font-size:14px;background:light-dark(#ECE7DC,#22304D);color:var(--text)}
+.sec h3{margin:18px 0 4px;font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sec h3:first-of-type{margin-top:0}
+.plain{margin:0;padding-left:18px}
+.plain li{margin:4px 0}
+
+/* closing band */
+.band{background:var(--night);color:var(--ivory)}
+.band-in{max-width:1180px;margin:0 auto;padding:clamp(40px,6vw,64px) 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.band p{margin:0;font:italic 400 clamp(22px,2.4vw,28px)/1.3 var(--serif)}
+.band .cv{display:inline-flex}
+footer{background:var(--deep);color:#C9C4B6;font-size:14px}
+footer div{max-width:1180px;margin:0 auto;padding:22px 20px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+footer .b{font:17px var(--serif);font-variant:small-caps;letter-spacing:.06em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* methods */
+.lines.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:860px){.lines.four{grid-template-columns:1fr}}
+.line .cap2{margin:0;padding:8px 14px 0;font:italic 14px/1.35 var(--serif);color:var(--muted)}
+.box{margin:0 0 clamp(40px,6vw,64px);padding:clamp(22px,3vw,32px);border-left:4px solid var(--sand);background:light-dark(#ECE7DC,#18223A);border-radius:0 8px 8px 0}
+.box h2{margin:0 0 10px;font:600 clamp(24px,2.4vw,30px)/1.2 var(--serif);color:var(--head)}
+.box p{margin:0;font:400 clamp(17px,1.4vw,19px)/1.6 var(--serif)}
+.apps{list-style:none;margin:0;padding:0}
+.apps li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:6px 32px;padding:18px 0;border-top:1px solid var(--line)}
+.apps li:first-child{border-top:0;padding-top:0}
+@media(max-width:720px){.apps li{grid-template-columns:1fr}}
+.apps .where{margin:0 0 4px;font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:light-dark(#3D5A80,var(--sand))}
+.apps h3{margin:0;font:600 clamp(20px,2vw,24px)/1.25 var(--serif);color:var(--head)}
+.gallery figure.map img{object-fit:contain;background:#fff}
+.pubs li{grid-template-columns:1fr;gap:2px}
+.pubs p.txt a{color:light-dark(#3D5A80,var(--sand));text-underline-offset:3px;word-break:break-all}
+.line figure.shot{background:#fff}
+.line figure.shot img{object-fit:contain}
+.apps p.txt{margin:0;font:400 clamp(17px,1.4vw,19px)/1.6 var(--serif)}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+<a class="brand" href="index.html">Oscar Arias Espinoza</a>
+<nav class="menu" id="menu" aria-label="Main">
+<a href="about.html">About</a>
+<a href="archaeology.html">Archaeology</a>
+<a href="heritage.html">Cultural Heritage</a>
+<a href="methods.html" aria-current="page">Methods</a>
+<a href="publications.html">Publications &amp; Talks</a>
+<a href="index.html#explore">Service &amp; Media</a>
+<a href="index.html#contact" class="only-mobile" hidden>CV &amp; Contact</a>
+</nav>
+<a class="cv" href="index.html#contact">CV &amp; Contact</a>
+<div class="lang" role="group" aria-label="Language">
+<button type="button" data-lang="en" aria-pressed="true">EN</button>
+<button type="button" data-lang="es" aria-pressed="false">ES</button>
+</div>
+<button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+<svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1h16M1 7h16M1 13h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+</button>
+</header>
+
+<section class="banner sky">
+<div class="banner-in">
+<p class="eyebrow" data-es="Métodos">Methods</p>
+<h1 data-es="Métodos y enfoques">Methods &amp; Approaches</h1>
+<p class="sub" data-es="Herramientas de campo, laboratorio y datos que uso para estudiar sitios, paisajes y objetos.">The field, laboratory and data tools I use to study sites, landscapes and objects.</p>
+</div>
+</section>
+
+<main>
+<div class="wrap">
+<section class="interests" aria-labelledby="int-h">
+<h2 id="int-h" class="sec-h" data-es="Áreas de trabajo">Areas of work</h2>
+<p class="sec-sub" data-es="Métodos que aplico directamente en mis proyectos. Los combino para estudiar cómo las sociedades tempranas de los Andes obtuvieron, usaron y manejaron sus recursos y territorios.">Methods I apply myself in my projects. I combine them to study how early Andean societies obtained, used and managed their resources and territories.</p>
+<div class="lines four">
+<article class="line">
+<figure><img src="img/methods/methods-05-gnss.jpg" alt="GNSS receiver on a tripod at the site of Tocaquillo, Jaén" onerror="this.remove()"></figure>
+<p class="cap2" data-es="Levantamiento con GNSS en el sitio Tocaquillo, Jaén, Perú (2022)">GNSS survey at the site of Tocaquillo, Jaén, Peru (2022)</p>
+<div>
+<h2 data-es="Análisis espacial y teledetección">Spatial analysis and remote sensing</h2>
+<p data-es="¿Cómo organizaron y aprovecharon sus paisajes las sociedades andinas, y qué queda de ellos hoy? Registro y analizo sitios y paisajes con GIS (ArcGIS Pro), levantamientos con GNSS, fotogrametría con drones (Agisoft Metashape, Pix4D), LiDAR y fotografías aéreas históricas. En Jaén, Chavín de Huántar y el valle de Chincha, en el Perú, y en Cañar y Loja, en el Ecuador, he usado estas herramientas para elaborar planos de sitios y mapas de prospección, seguir los cambios en el uso del suelo y evaluar el riesgo de deslizamientos. Trabajar con estándares compartidos hace posible comparar los datos de los Andes con estudios de paisaje de otras regiones del mundo.">How did Andean societies organize and use their landscapes, and what remains of them today? I record and analyze sites and landscapes with GIS (ArcGIS Pro), GNSS survey, drone photogrammetry (Agisoft Metashape, Pix4D), LiDAR and historical aerial photographs. In Jaén, Chavín de Huántar and the Chincha Valley in Peru, and in Cañar and Loja in Ecuador, I have used these tools to produce site plans and survey maps, to track land-use change and to assess landslide risk. Working with these shared standards allows data from the Andes to be compared with landscape studies in other regions of the world.</p>
+</div>
+</article>
+<article class="line">
+<figure><img src="img/methods/methods-06-inpc-cuenca.jpg" alt="Archaeologists analyzing ceramics at a laboratory table in Cuenca, Ecuador" onerror="this.remove()"></figure>
+<p class="cap2" data-es="Análisis de cerámica en Cuenca, Ecuador">Ceramic analysis in Cuenca, Ecuador</p>
+<div>
+<h2 data-es="Análisis cerámico y de materiales">Ceramic and material analysis</h2>
+<p data-es="¿Qué nos dice la cerámica sobre quién la produjo, con qué materias primas y cómo circuló? Buena parte de mi trabajo de laboratorio ha sido la clasificación y el análisis de conjuntos cerámicos del Perú y del Ecuador; en el proyecto Cerro Narrío, El Bosque y Loma de Pinzhul estuve a cargo del laboratorio de cerámica. Actualmente hago análisis petrográficos y de pXRF (fluorescencia de rayos X portátil) de la cerámica del PIAHMA, en Jaén, y pienso aplicar ambos métodos a las colecciones ecuatorianas. Comparar materiales de ambos lados de la frontera actual me permite estudiar las relaciones entre los Andes centrales y septentrionales durante el periodo Formativo.">What can pottery tell us about who made it, with which raw materials, and how it circulated? Much of my laboratory work has been the classification and analysis of ceramic assemblages from Peru and Ecuador; in the Cerro Narrío, El Bosque and Loma de Pinzhul project I led the ceramic laboratory. I am now carrying out petrographic and pXRF (portable X-ray fluorescence) analyses of PIAHMA ceramics from Jaén, and I plan to apply both methods to the Ecuadorian collections. Comparing materials from both sides of the present-day border helps me study the relationships between the Central and Northern Andes during the Formative period.</p>
+</div>
+</article>
+<article class="line">
+<figure class="shot"><img src="img/methods/methods-14-ceramic-database.jpg" alt="Database form for recording ceramic paste and temper, with a photograph of the fragment" onerror="this.remove()"></figure>
+<p class="cap2" data-es="Formulario de la base de datos para el análisis cerámico, diseñada por el autor en Microsoft Access (tesis de licenciatura, 2021)">Form from the ceramic analysis database designed by the author in Microsoft Access (licentiate thesis, 2021)</p>
+<div>
+<h2 data-es="Bases de datos y sistemas de información">Databases and information systems</h2>
+<p data-es="Estudié computación antes que arqueología, y esa formación orienta cómo registro los datos. Diseño bases de datos y sistemas de registro para el análisis cerámico, el registro de arquitectura y la documentación de excavaciones y prospecciones, con formatos comunes para que la información pueda compartirse y reutilizarse entre equipos. En proyectos con investigadores del Perú, Ecuador, Japón y Estados Unidos, un registro ordenado es lo que hace posible trabajar juntos sobre los mismos datos. Trabajo con bases de datos relacionales (Microsoft Access, SQL Server) y herramientas de modelado de datos.">I studied computing before archaeology, and that training shapes how I record data. I design databases and recording systems for ceramic analysis, architectural recording, and the documentation of excavations and surveys, using common formats so that information can be shared and reused across teams. In projects with researchers from Peru, Ecuador, Japan and the United States, an orderly record is what makes it possible to work together on the same data. I work with relational databases (Microsoft Access, SQL Server) and data modeling tools.</p>
+</div>
+</article>
+<article class="line">
+<figure><img src="img/methods/methods-07-lp-artifacts.jpg" alt="Small artifacts photographed on a black background with a scale" onerror="this.remove()"></figure>
+<p class="cap2" data-es="Artefactos de Loma de Pinzhul, Ecuador">Artifacts from Loma de Pinzhul, Ecuador</p>
+<div>
+<h2 data-es="Colecciones y museografía">Collections and museography</h2>
+<p data-es="Trabajo con colecciones arqueológicas guardadas en museos y depósitos: hago inventario y catalogación, elaboro guiones museográficos y trabajo en el montaje de exposiciones. Dirigí el Proyecto de Investigación y Análisis de Alfileres Óseos del Sitio Arqueológico Chavín de Huántar (2024–2026), con la Dra. Mélanie Ferras como investigadora principal, sobre piezas del Museo Nacional Chavín; las muestras se analizaron en el Muséum national d’Histoire naturelle de París y en la Universidad de Lille. En el PIAHMA soy coordinador general del Estudio de Colecciones 2026, que revisa la cerámica y los restos óseos de Ingatambo, Cañariaco, Yerma y Turuco. Además, asesoro a colegas sobre el contenido arqueológico de sus exposiciones.">I work with archaeological collections held in museums and storage facilities: I inventory and catalog them, write museographic scripts and work on exhibition installation. I directed the Research and Analysis Project on Bone Pins from Chavín de Huántar (2024–2026), with Dr. Mélanie Ferras as principal investigator, on pieces held at the Museo Nacional Chavín; samples were analyzed at the Muséum national d’Histoire naturelle in Paris and the University of Lille. In PIAHMA I am general coordinator of the 2026 Collections Study, which reviews the ceramics and bone remains from Ingatambo, Cañariaco, Yerma and Turuco. I also advise colleagues on the archaeological content of their exhibitions.</p>
+</div>
+</article>
+</div>
+</section>
+
+<aside class="box" aria-labelledby="box-h">
+<h2 id="box-h" data-es="Trabajo con datos arqueométricos">Working with archaeometric data</h2>
+<p data-es="Los análisis de isótopos estables y ZooMS (identificación de especies por espectrometría de masas) los realizan laboratorios especializados. Mi parte es seleccionar las muestras en los contextos excavados e interpretar los resultados junto con la estratigrafía para conocer la dieta animal y el uso de los recursos, como en el estudio de las ofrendas de Chavín de Huántar. Hago lo mismo con los fechados por radiocarbono: conozco el modelado cronológico bayesiano, selecciono las muestras e interpreto los modelos junto con la secuencia estratigráfica.">Stable isotope and ZooMS (species identification by mass spectrometry) analyses are carried out by specialist laboratories. My part is to select samples from excavated contexts and to interpret the results together with the stratigraphy to understand animal diet and resource use, as in the study of offerings at Chavín de Huántar. I work the same way with radiocarbon dates: I am familiar with Bayesian chronological modeling, and I select samples and interpret the models against the stratigraphic sequence.</p>
+</aside>
+
+<section class="projects" aria-labelledby="pub-h">
+<h2 id="pub-h" class="sec-h" data-es="Publicaciones seleccionadas">Selected publications</h2>
+<p class="sec-sub" data-es="Trabajos en los que se aplican estos métodos.">Work in which these methods are applied.</p>
+<ul class="apps pubs">
+<li><p class="where" data-es="Análisis espacial · LiDAR">Spatial analysis · LiDAR</p><p class="txt" data-html data-es="Yamamoto, A., Otani, H., Arias, O., Villegas, G., Espíritu, K. &amp; Tsurumi, E. (2024). LiDAR mapping at the site of Ingatambo, Peru. <i>América Antigua</i> 27: 1–10. (En japonés.)">Yamamoto, A., Otani, H., Arias, O., Villegas, G., Espíritu, K. &amp; Tsurumi, E. (2024). LiDAR mapping at the site of Ingatambo, Peru. <i>América Antigua</i> 27: 1–10. (In Japanese.)</p></li>
+<li><p class="where" data-es="Paisaje y arquitectura">Landscape and architecture</p><p class="txt" data-html data-es="Alcalde, J., José, A. y Arias, O. (2021). Arquitectura monumental y paisaje en el valle de Chincha. El caso de La Cumbe. En L. Díaz, O. Arias y A. Yamamoto (eds.), <i>Paisaje y territorio en los Andes Centrales</i>. Universidad Nacional Mayor de San Marcos y Universidad de Yamagata.">Alcalde, J., José, A. &amp; Arias, O. (2021). Arquitectura monumental y paisaje en el valle de Chincha. El caso de La Cumbe. In L. Díaz, O. Arias &amp; A. Yamamoto (eds.), <i>Paisaje y territorio en los Andes Centrales</i>. Universidad Nacional Mayor de San Marcos and Yamagata University.</p></li>
+<li><p class="where" data-es="Cerámica · Interacción interregional">Ceramics · Interregional interaction</p><p class="txt" data-html data-es="Yamamoto, A., Arias Espinoza, O. y Vargas Díaz, J. P. (2023). View from the North: New data from Cerro Narrío and its implications for understanding the interregional interactions in the Central Andes. <i>Senri Ethnological Studies</i> 112: 323–346. <a href=&quot;https://doi.org/10.15021/00010056&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>doi.org/10.15021/00010056</a>">Yamamoto, A., Arias Espinoza, O. &amp; Vargas Díaz, J. P. (2023). View from the North: New data from Cerro Narrío and its implications for understanding the interregional interactions in the Central Andes. <i>Senri Ethnological Studies</i> 112: 323–346. <a href="https://doi.org/10.15021/00010056" target="_blank" rel="noopener">doi.org/10.15021/00010056</a></p></li>
+<li><p class="where" data-es="Análisis cerámico">Ceramic analysis</p><p class="txt" data-html data-es="Alva Chancos, J., Arias Espinoza, O. y Quispe, W. (2025). Estudio de un conjunto cerámico estilo Lima Tardío en el valle bajo del río Chillón, Perú. <i>Revista del Centro de Estudiantes de Arqueología</i>: 18–32.">Alva Chancos, J., Arias Espinoza, O. &amp; Quispe, W. (2025). Estudio de un conjunto cerámico estilo Lima Tardío en el valle bajo del río Chillón, Perú. <i>Revista del Centro de Estudiantes de Arqueología</i>: 18–32.</p></li>
+<li><p class="where" data-es="Datos arqueométricos">Archaeometric data</p><p class="txt" data-html data-es="Rick, J. W., Lema, V. S., Echeverría, J., Alva Valverde, G., Contreras, D. A., Arias Espinoza, O., Rosenfeld, S. A. y Sayre, M. P. (2025). Pre-Hispanic ritual use of psychoactive plants at Chavín de Huántar, Peru. <i>PNAS</i> 122(19): e2425125122. <a href=&quot;https://doi.org/10.1073/pnas.2425125122&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>doi.org/10.1073/pnas.2425125122</a>">Rick, J. W., Lema, V. S., Echeverría, J., Alva Valverde, G., Contreras, D. A., Arias Espinoza, O., Rosenfeld, S. A. &amp; Sayre, M. P. (2025). Pre-Hispanic ritual use of psychoactive plants at Chavín de Huántar, Peru. <i>PNAS</i> 122(19): e2425125122. <a href="https://doi.org/10.1073/pnas.2425125122" target="_blank" rel="noopener">doi.org/10.1073/pnas.2425125122</a></p></li>
+</ul>
+</section>
+
+<section class="projects" aria-labelledby="proj-h">
+<h2 id="proj-h" class="sec-h" data-es="En mis proyectos">In my projects</h2>
+<p class="sec-sub" data-es="Dónde he aplicado estos métodos.">Where I have applied these methods.</p>
+<ul class="apps">
+<li><div><p class="where" data-es="Jaén, Cajamarca · Perú">Jaén, Cajamarca · Peru</p><h3 data-es="PIAHMA (2021–actualidad)">PIAHMA (2021–present)</h3></div><p class="txt" data-es="Levantamientos con GNSS, fotogrametría con drones y mapeo LiDAR (Ingatambo, publicado en 2024); petrografía y pXRF de cerámica; bases de datos para el registro de excavaciones y prospecciones.">GNSS survey, drone photogrammetry and LiDAR mapping (Ingatambo, published in 2024); petrography and pXRF of ceramics; databases for excavation and survey records.</p></li>
+<li><div><p class="where" data-es="Cañar y Cuenca · Ecuador">Cañar and Cuenca · Ecuador</p><h3 data-es="Cerro Narrío, El Bosque y Loma de Pinzhul (2019–2024)">Cerro Narrío, El Bosque and Loma de Pinzhul (2019–2024)</h3></div><p class="txt" data-es="Jefe de campo y laboratorio; análisis cerámico, con un informe presentado al Instituto Nacional de Patrimonio Cultural (INPC) en 2023.">Head of field and laboratory work; ceramic analysis, with a report submitted to the National Institute of Cultural Heritage (INPC) in 2023.</p></li>
+<li><div><p class="where" data-es="Áncash · Perú">Áncash · Peru</p><h3 data-es="Chavín de Huántar">Chavín de Huántar</h3></div><p class="txt" data-es="Registro de excavaciones y selección de muestras para estudios de isótopos y ZooMS; evaluación con GIS del riesgo de deslizamientos en la cuenca del Wacheqsa.">Excavation recording and sample selection for isotope and ZooMS studies; GIS assessment of landslide risk in the Wacheqsa basin.</p></li>
+<li><div><p class="where" data-es="Ica · Perú">Ica · Peru</p><h3 data-es="Valle de Chincha">Chincha Valley</h3></div><p class="txt" data-es="Comparación en GIS de fotografías aéreas de 1970 con imágenes de 2025 para documentar la afectación de montículos arqueológicos.">GIS comparison of 1970 aerial photographs with 2025 imagery to document damage to archaeological mounds.</p></li>
+</ul>
+</section>
+
+<section aria-labelledby="gal-h">
+<h2 id="gal-h" class="sec-h" data-es="Laboratorio y GIS">Laboratory and GIS</h2>
+<p class="sec-sub" data-es="Análisis de materiales y mapas.">Material analysis and maps.</p>
+<div class="gallery">
+<figure><button type="button" class="zoom" aria-label="Enlarge photo"><img src="img/methods/methods-09-thin-section.jpg" alt="Ceramic thin section seen through a petrographic microscope" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption class="cap" data-es="Lámina delgada vista al microscopio petrográfico">Thin section under the petrographic microscope</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge photo"><img src="img/methods/methods-10-petrography-lab.jpg" alt="Petrographic microscope, computer and reference atlas on a laboratory bench" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption class="cap" data-es="Análisis petrográfico, Universidad de Tulane">Petrographic analysis, Tulane University</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge photo"><img src="img/methods/methods-11-sample-prep.jpg" alt="Laboratory glassware and wash bottle on a bench" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption class="cap" data-es="Preparación de muestras en el laboratorio">Sample preparation in the laboratory</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge photo"><img src="img/methods/methods-01.jpg" alt="Oscar Arias Espinoza and Dr. Mélanie Ferras reviewing data on a laptop in a laboratory" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption class="cap" data-es="Revisión de datos de laboratorio con la Dra. Mélanie Ferras">Reviewing laboratory data with Dr. Mélanie Ferras</figcaption></figure>
+<figure class="map"><button type="button" class="zoom" aria-label="Enlarge photo"><img src="img/methods/methods-12-chincha-drainage.jpg" alt="Map of the Chincha Valley comparing modeled drainage with present-day rivers" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption class="cap" data-es="Valle de Chincha: drenaje modelado y ríos actuales. Mapa del autor (ArcGIS Pro)">Chincha Valley: modeled drainage and present-day rivers. Map by the author (ArcGIS Pro)</figcaption></figure>
+<figure class="map"><button type="button" class="zoom" aria-label="Enlarge photo"><img src="img/methods/methods-13-chavin-dem.jpg" alt="Digital elevation map of Chavín de Huántar with streets and rivers" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption class="cap" data-es="Modelo digital de elevación de Chavín de Huántar. Mapa del autor (ArcGIS Pro)">Digital elevation model of Chavín de Huántar. Map by the author (ArcGIS Pro)</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge photo"><img src="img/methods/methods-06-inpc-cuenca.jpg" alt="Archaeologists analyzing ceramics at a laboratory table in Cuenca, Ecuador" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption class="cap" data-es="Análisis de cerámica en Cuenca, Ecuador">Ceramic analysis in Cuenca, Ecuador</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge photo"><img src="img/methods/methods-08-cn-pendant.jpg" alt="Incised pendant photographed with a centimeter scale" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption class="cap" data-es="Pendiente de Cerro Narrío, Ecuador">Pendant from Cerro Narrío, Ecuador</figcaption></figure>
+</div>
+<dialog class="lb" id="lb" aria-label="Photo viewer"><button type="button" class="lb-x" aria-label="Close">×</button><button type="button" class="lb-p" aria-label="Previous">‹</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="lb-n" aria-label="Next">›</button></dialog>
+</section>
+</div>
+</main>
+
+<section class="band">
+<div class="band-in">
+<p data-es="Publicaciones, ponencias y el CV completo.">Publications, talks and the full CV.</p>
+<a class="cv" href="index.html#contact" data-es="CV y contacto">CV &amp; Contact</a>
+</div>
+</section>
+<footer><div><span class="b">Oscar Arias Espinoza</span><span>Department of Anthropology · Tulane University</span></div></footer>
+
+<script>
+{
+const setLang = l => {
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-es]').forEach(el => {
+    const h = 'html' in el.dataset;
+    if (!el.dataset.en) el.dataset.en = h ? el.innerHTML : el.textContent;
+    el[h ? 'innerHTML' : 'textContent'] = l === 'es' ? el.dataset.es : el.dataset.en;
+  });
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  try { localStorage.setItem('oae-lang', l); } catch (e) {}
+};
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+let saved = 'en'; try { saved = localStorage.getItem('oae-lang') || 'en'; } catch (e) {}
+if (saved === 'es') setLang('es');
+
+const top = document.getElementById('top');
+const onScroll = () => top.classList.toggle('solid', scrollY > 40);
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+const burger = document.getElementById('burger');
+const menu = document.getElementById('menu');
+const mobileCv = menu.querySelector('.only-mobile');
+const syncMobile = () => { mobileCv.hidden = innerWidth > 1240; };
+syncMobile(); addEventListener('resize', syncMobile);
+burger.addEventListener('click', () => {
+  const open = menu.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+});
+
+const lb = document.getElementById('lb');
+if (lb) {
+  const figs = () => [...document.querySelectorAll('.gallery figure')];
+  let cur = 0;
+  const show = i => {
+    const f = figs(); if (!f.length) return;
+    cur = (i + f.length) % f.length;
+    const img = f[cur].querySelector('img');
+    lb.querySelector('img').src = img.src; lb.querySelector('img').alt = img.alt;
+    lb.querySelector('figcaption').textContent = f[cur].querySelector('figcaption').textContent;
+  };
+  document.querySelector('.gallery').addEventListener('click', e => {
+    const b = e.target.closest('.zoom'); if (!b) return;
+    show(figs().indexOf(b.closest('figure'))); lb.showModal();
+  });
+  lb.querySelector('.lb-x').onclick = () => lb.close();
+  lb.querySelector('.lb-p').onclick = () => show(cur - 1);
+  lb.querySelector('.lb-n').onclick = () => show(cur + 1);
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+}
+}
+</script>
+</body>
+</html>
