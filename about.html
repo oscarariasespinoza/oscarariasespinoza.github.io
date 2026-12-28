@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · Oscar Arias Espinoza</title>
+<meta name="description" content="About Oscar Arias Espinoza, PhD student in Anthropology (Archaeology) at Tulane University: biography, education, current work and research interests.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--night:#1E2A44;--deep:#121A2B;--sand:#C8B99E;--sage:#84947E;--ivory:#F5F4EF;--bg:light-dark(#F5F4EF,#121A2B);--card:light-dark(#FFFFFF,#18223A);--line:light-dark(#DDD6C8,#2C3A57);--text:light-dark(#22293A,#E9E6DC);--muted:light-dark(#4A5D78,#A9B6CB);--head:light-dark(var(--night),#E9E6DC);--serif:"EB Garamond",Garamond,Georgia,serif;--sans:Inter,Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+.sky{background:radial-gradient(circle at 81% 24%,rgba(236,206,128,.5) 0,rgba(236,206,128,.16) 3.5%,transparent 9%),radial-gradient(ellipse 60% 70% at 72% 30%,rgba(91,127,184,.45) 0%,transparent 70%),radial-gradient(ellipse 70% 80% at 10% 100%,rgba(62,107,92,.45) 0%,transparent 70%),linear-gradient(175deg,#25385E 0%,var(--night) 55%,var(--deep) 100%)}
+
+/* header (same as home) */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:20px;padding:18px clamp(16px,3vw,40px);color:var(--ivory);transition:background .3s,padding .3s;border-bottom:1px solid rgba(200,185,158,.25)}
+.top.solid{background:rgba(18,26,43,.94);padding-block:12px;backdrop-filter:blur(6px)}
+.brand{font:600 21px var(--serif);font-variant:small-caps;letter-spacing:.08em;text-decoration:none;white-space:nowrap;margin-right:auto}
+.menu{display:flex;gap:clamp(14px,1.8vw,26px);font-size:14px;font-weight:500;white-space:nowrap}
+.menu a{text-decoration:none;padding:10px 0}
+.menu a:hover,.menu a[aria-current=page]{color:var(--sand)}
+.menu a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--sand)}
+.cv{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:20px;background:var(--sand);color:var(--night);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.lang{display:flex;font:500 13px var(--mono)}
+.lang button{min-width:44px;min-height:36px;border:1px solid var(--sand);background:transparent;color:var(--ivory);cursor:pointer;font:inherit}
+.lang button:first-child{border-radius:18px 0 0 18px}.lang button:last-child{border-radius:0 18px 18px 0}
+.lang button[aria-pressed=true]{background:var(--ivory);color:var(--night)}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--sand);border-radius:22px;background:transparent;color:var(--ivory);cursor:pointer}
+@media(max-width:1240px){.burger{display:inline-flex;align-items:center;justify-content:center}.menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:8px clamp(16px,3vw,40px) 18px;background:rgba(18,26,43,.97)}.menu.open{display:flex}.menu a{padding:12px 0;border-bottom:1px solid rgba(200,185,158,.2)}.cv{display:none}}
+
+/* banner */
+.banner{position:relative;color:var(--ivory);padding:clamp(130px,18vh,180px) 20px clamp(56px,8vh,80px)}
+.banner-in{max-width:1180px;margin:0 auto}
+.eyebrow{margin:0 0 10px;font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--sand)}
+.banner h1{margin:0;font:600 clamp(46px,6.4vw,84px)/1 var(--serif);font-variant:small-caps;letter-spacing:.04em}
+.banner .sub{margin:16px 0 0;max-width:720px;font:italic 400 clamp(19px,2vw,24px)/1.35 var(--serif);color:#E4DED0}
+
+/* bio */
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.bio{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,64px);align-items:start;padding:clamp(48px,7vw,88px) 0}
+@media(max-width:820px){.bio{grid-template-columns:1fr}}
+.portrait{margin:0;position:relative;border-radius:8px;overflow:hidden;aspect-ratio:4/5;background:#A99C84}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.bio-text h2,.sec h2{margin:0 0 18px;font:600 clamp(30px,3.4vw,40px)/1.1 var(--serif);color:var(--head)}
+.bio-text p{margin:0 0 18px;font:400 clamp(18px,1.5vw,20px)/1.6 var(--serif)}
+.bio-text p:first-of-type::first-letter{float:left;font:600 3.3em/.8 var(--serif);padding:6px 8px 0 0;color:light-dark(#3D5A80,var(--sand))}
+
+.edu{padding:0 0 clamp(48px,7vw,80px);border-top:1px solid var(--line);padding-top:clamp(36px,5vw,56px)}
+.edu h2{margin:0 0 clamp(24px,4vw,40px);font:600 clamp(30px,3.4vw,40px)/1.1 var(--serif);color:var(--head)}
+.edu-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:32px 40px;text-align:center}
+.uni .logo{height:140px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.uni .logo img{max-height:136px;max-width:260px;object-fit:contain}
+.logo-txt{font:600 22px/1.2 var(--serif);font-variant:small-caps;letter-spacing:.04em;color:var(--head);max-width:260px}
+.uni b{display:block;font:600 15px/1.45 var(--sans);color:var(--text);margin-bottom:4px}
+.uni span{display:block;font-size:14.5px;color:var(--muted);margin-top:4px}
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;padding-bottom:clamp(48px,7vw,88px)}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:clamp(22px,3vw,32px)}
+.sec h2{font-size:clamp(26px,2.6vw,32px);margin-bottom:14px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:88px 1fr;gap:4px 16px;padding:12px 0;border-top:1px solid var(--line)}
+.tl li:first-child{border-top:0;padding-top:0}
+.tl time{font:500 13px/1.7 var(--mono);color:light-dark(#3D5A80,var(--sand))}
+.tl b{display:block;font:600 17px/1.35 var(--serif);font-size:18px}
+.tl span{display:block;font-size:14.5px;color:var(--muted)}
+.tl i{display:block;margin-top:4px;font:italic 15px/1.45 var(--serif);color:var(--text)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px;padding:0;list-style:none}
+.tags li{padding:5px 12px;border-radius:16px;font-size:14px;background:light-dark(#ECE7DC,#22304D);color:var(--text)}
+.sec h3{margin:18px 0 4px;font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sec h3:first-of-type{margin-top:0}
+.plain{margin:0;padding-left:18px}
+.plain li{margin:4px 0}
+
+/* closing band */
+.band{background:var(--night);color:var(--ivory)}
+.band-in{max-width:1180px;margin:0 auto;padding:clamp(40px,6vw,64px) 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.band p{margin:0;font:italic 400 clamp(22px,2.4vw,28px)/1.3 var(--serif)}
+.band .cv{display:inline-flex}
+footer{background:var(--deep);color:#C9C4B6;font-size:14px}
+footer div{max-width:1180px;margin:0 auto;padding:22px 20px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+footer .b{font:17px var(--serif);font-variant:small-caps;letter-spacing:.06em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+<a class="brand" href="index.html">Oscar Arias Espinoza</a>
+<nav class="menu" id="menu" aria-label="Main">
+<a href="about.html" aria-current="page">About</a>
+<a href="archaeology.html">Archaeology</a>
+<a href="heritage.html">Cultural Heritage</a>
+<a href="index.html#explore">Methods</a>
+<a href="index.html#explore">Publications &amp; Talks</a>
+<a href="index.html#explore">Service &amp; Media</a>
+<a href="index.html#contact" class="only-mobile" hidden>CV &amp; Contact</a>
+</nav>
+<a class="cv" href="index.html#contact">CV &amp; Contact</a>
+<div class="lang" role="group" aria-label="Language">
+<button type="button" data-lang="en" aria-pressed="true">EN</button>
+<button type="button" data-lang="es" aria-pressed="false">ES</button>
+</div>
+<button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+<svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1h16M1 7h16M1 13h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+</button>
+</header>
+
+<section class="banner sky">
+<div class="banner-in">
+<p class="eyebrow" data-es="Perfil">Profile</p>
+<h1 data-es="Sobre mí">About</h1>
+<p class="sub" data-es="Doctorando en Antropología (Arqueología), Tulane University. Investigación en el Formativo andino, Perú y Ecuador.">PhD student in Anthropology (Archaeology), Tulane University. Research on the Andean Formative Period in Peru and Ecuador.</p>
+</div>
+</section>
+
+<main>
+<div class="wrap">
+<section class="bio" aria-labelledby="bio-h">
+<figure class="portrait"><img src="img/portrait.jpg" alt="Portrait of Oscar Arias Espinoza" onerror="this.remove()"></figure>
+<div class="bio-text">
+<h2 id="bio-h" data-es="Biografía">Biography</h2>
+<p data-es="Oscar Arias Espinoza es arqueólogo peruano y doctorando en Antropología (Arqueología) en Tulane University (EE. UU.). Obtuvo el grado de Bachiller en Ciencias Sociales con mención en Arqueología (2014) y el título profesional de Licenciado en Arqueología (2021) en la Universidad Nacional Mayor de San Marcos (Perú), así como la Maestría en Evaluación y Gestión del Patrimonio Cultural (2023) en la Universidad de Salamanca (España). Cuenta, además, con formación profesional en Sistemas Computacionales e Informáticos. Su trabajo académico y científico se inscribe en los campos de la arqueología y la antropología, desde una perspectiva interdisciplinaria orientada al estudio de las sociedades humanas, sus procesos históricos, prácticas culturales y relaciones con el entorno. Sus intereses abarcan la cultura material, el medio ambiente, la ritualidad y las formas de organización social, así como las relaciones entre patrimonio, memoria e identidad. También aborda la gestión del patrimonio cultural en colaboración con comunidades indígenas y rurales, con especial interés en la arqueología comunitaria, la educación patrimonial, los estudios latinoamericanos y del sur global.">Oscar Arias Espinoza is a Peruvian archaeologist and a Ph.D. student in Anthropology (Archaeology) at Tulane University (USA). He holds a B.A. in Social Sciences with a concentration in Archaeology (2014) and a Professional Licentiate in Archaeology (2021) from the Universidad Nacional Mayor de San Marcos (Peru), and an M.A. in Cultural Heritage Assessment and Management (2023) from the Universidad de Salamanca (Spain). He also has professional training in computer and information systems. His academic and scientific work lies in archaeology and anthropology, with an interdisciplinary approach to human societies, their historical processes, cultural practices and relationships with the environment. His interests include material culture, the environment, ritual and forms of social organization, as well as the links between heritage, memory and identity. He also works on cultural heritage management together with Indigenous and rural communities, with a particular interest in community archaeology, heritage education, and Latin American and Global South studies.</p>
+<p data-es="Ha dirigido proyectos arqueológicos en Perú y Ecuador y ha participado en diversas investigaciones, incluidas las desarrolladas por la Misión Arqueológica Japonesa. Su experiencia científica comprende análisis geoquímicos, isotópicos y petrográficos de materiales arqueológicos, así como el uso de herramientas computacionales y espaciales para la investigación – tiene una amplia experiencia en el desarrollo de sistemas informáticos y manejo de bases de datos. Es coeditor de un libro científico colectivo y ha publicado en revistas científicas arbitradas y en obras colectivas. Ha presentado sus investigaciones en congresos internacionales y obtenido becas y fondos competitivos de investigación. Asimismo, participa en actividades de divulgación científica y comunicación pública del conocimiento, entre ellas entrevistas en televisión y radio. Su investigación doctoral aborda los procesos de movilidad, interacción y circulación de materiales en la Alta Amazonía peruano-ecuatoriana.">He has directed archaeological projects in Peru and Ecuador and has taken part in several other research projects, including those of the Japanese Archaeological Mission. His scientific experience includes geochemical, isotopic and petrographic analyses of archaeological materials, and the use of computational and spatial tools in research; he also has extensive experience in developing information systems and managing databases. He is co-editor of a collective scientific book and has published in peer-reviewed journals and edited volumes. He has presented his research at international conferences and has received competitive research grants and fellowships. He also takes part in science outreach and public communication, including television and radio interviews. His doctoral research examines mobility, interaction and the circulation of materials in the Upper Amazon of Peru and Ecuador.</p>
+</div>
+</section>
+
+<section class="edu" aria-labelledby="edu-h">
+<h2 id="edu-h" data-es="Formación">Education</h2>
+<div class="edu-row">
+<div class="uni">
+<div class="logo"><img src="img/logos/unmsm.png" alt="Universidad Nacional Mayor de San Marcos" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-txt',textContent:this.alt}))"></div>
+<b data-es="Bachiller en Ciencias Sociales, mención Arqueología">B.A. Social Sciences, Archaeology</b>
+<b data-es="Licenciatura en Arqueología">Licentiate in Archaeology</b>
+<span data-es="Lima, Perú">Lima, Peru</span>
+</div>
+<div class="uni">
+<div class="logo"><img src="img/logos/usal.png" alt="Universidad de Salamanca" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-txt',textContent:this.alt}))"></div>
+<b data-es="Maestría en Evaluación y Gestión del Patrimonio Cultural">M.A. Cultural Heritage Assessment and Management</b>
+<span data-es="Salamanca, España">Salamanca, Spain</span>
+</div>
+<div class="uni">
+<div class="logo"><img src="img/logos/tulane.png" alt="Tulane University" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'logo-txt',textContent:this.alt}))"></div>
+<b data-es="Doctorado en Antropología (Arqueología), en curso">Ph.D. Anthropology (Archaeology), in progress</b>
+<span data-es="New Orleans, EE. UU.">New Orleans, USA</span>
+</div>
+</div>
+</section>
+
+<div class="facts">
+
+<section class="sec" aria-labelledby="work-h">
+<h2 id="work-h" data-es="Trabajo actual y trayectoria">Current work and trajectory</h2>
+<ol class="tl">
+<li><time>2025–</time><div><b data-es="Doctorando">PhD student</b><span data-es="Departamento de Antropología, Tulane University">Department of Anthropology, Tulane University</span></div></li>
+<li><time>2021–</time><div><b data-es="Director nacional">National Director</b><span data-es="Proyecto de Investigación Arqueológica Huancabamba-Marañón (PIAHMA), Perú. Investigador desde 2015.">Huancabamba-Marañón Archaeological Research Project (PIAHMA), Peru. Researcher since 2015.</span></div></li>
+<li><time>2019–</time><div><b data-es="Investigador">Researcher</b><span data-es="Proyecto de Investigación Arqueológica Cuenca y Loja, Ecuador. Jefe de temporada de campo y laboratorio (2019–2024).">Cuenca and Loja Archaeological Research Project, Ecuador. Field season and laboratory lead (2019–2024).</span></div></li>
+<li><time>2012–2025</time><div><b data-es="Arqueólogo de campo y laboratorio">Field and laboratory archaeologist</b><span data-es="Programa de Investigación Arqueológica y Conservación Chavín de Huántar. Gestión del patrimonio cultural (2024–2025).">Chavín de Huántar Archaeological Research and Conservation Program. Cultural heritage management (2024–2025).</span></div></li>
+</ol>
+</section>
+
+<section class="sec" aria-labelledby="int-h">
+<h2 id="int-h" data-es="Intereses de investigación">Research interests</h2>
+<h3 data-es="Teoría y métodos">Theory and methods</h3>
+<ul class="tags">
+<li data-es="Surgimiento de la jerarquía">Emergence of hierarchy</li>
+<li data-es="Estrategias de reproducción social">Social reproduction strategies</li>
+<li data-es="Relaciones entre humanos y paleoambiente">Human–paleoenvironment relationships</li>
+<li data-es="Patrimonio cultural">Cultural heritage</li>
+<li data-es="Educación patrimonial y derechos humanos">Heritage education and human rights</li>
+<li data-es="Arqueología comunitaria">Community archaeology</li>
+</ul>
+<h3 data-es="Técnicas">Technical</h3>
+<ul class="tags">
+<li data-es="Arqueología digital">Digital archaeology</li>
+<li data-es="Modelamiento espacial">Spatial modeling</li>
+<li data-es="Análisis cerámico">Pottery analysis</li>
+<li data-es="Sistemas informáticos">Computer systems</li>
+</ul>
+<h3 data-es="Región">Region</h3>
+<ul class="tags">
+<li data-es="Andes-Amazonía">Andes–Amazonia</li>
+</ul>
+</section>
+
+<section class="sec" aria-labelledby="more-h">
+<h2 id="more-h" data-es="Idiomas y membresías">Languages and memberships</h2>
+<h3 data-es="Idiomas">Languages</h3>
+<ul class="plain">
+<li data-es="Español: lengua materna">Spanish: native</li>
+<li data-es="Inglés: avanzado">English: advanced</li>
+<li data-es="Francés: básico (lectura y escritura)">French: basic (reading and writing)</li>
+</ul>
+<h3 data-es="Membresías">Memberships</h3>
+<ul class="plain">
+<li>Society for American Archaeology (SAA)</li>
+<li data-es="Instituto Seminario de Historia Rural Andina, UNMSM">Instituto Seminario de Historia Rural Andina, UNMSM</li>
+<li>Instituto Chincha-Orbis Tertius</li>
+</ul>
+</section>
+</div>
+</div>
+</main>
+
+<section class="band">
+<div class="band-in">
+<p data-es="El CV completo, con publicaciones, ponencias y becas.">The full CV, with publications, talks and grants.</p>
+<a class="cv" href="index.html#contact" data-es="CV y contacto">CV &amp; Contact</a>
+</div>
+</section>
+<footer><div><span class="b">Oscar Arias Espinoza</span><span>Department of Anthropology · Tulane University</span></div></footer>
+
+<script>
+{
+const setLang = l => {
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-es]').forEach(el => {
+    if (!el.dataset.en) el.dataset.en = el.textContent;
+    el.textContent = l === 'es' ? el.dataset.es : el.dataset.en;
+  });
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  try { localStorage.setItem('oae-lang', l); } catch (e) {}
+};
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+let saved = 'en'; try { saved = localStorage.getItem('oae-lang') || 'en'; } catch (e) {}
+if (saved === 'es') setLang('es');
+
+const top = document.getElementById('top');
+const onScroll = () => top.classList.toggle('solid', scrollY > 40);
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+const burger = document.getElementById('burger');
+const menu = document.getElementById('menu');
+const mobileCv = menu.querySelector('.only-mobile');
+const syncMobile = () => { mobileCv.hidden = innerWidth > 1240; };
+syncMobile(); addEventListener('resize', syncMobile);
+burger.addEventListener('click', () => {
+  const open = menu.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+});
+}
+</script>
+</body>
+</html>

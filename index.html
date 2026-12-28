@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oscar Arias Espinoza</title>
+<meta name="claude:search" content="Personal academic website home page for an archaeologist, in English and Spanish. A night-blue hero with a painted-sky look, the name in classical small caps, and image tiles that link to each section. Similar to museum and university home pages.">
+<meta name="description" content="Oscar Arias Espinoza: archaeology, anthropology, environment, cultural heritage and Latin American studies. Global debates from Latin America.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--night:#1E2A44;--deep:#121A2B;--cobalt:#2B4677;--sand:#C8B99E;--sage:#84947E;--ivory:#F5F4EF;--ink:#22293A;--bg:light-dark(#F5F4EF,#121A2B);--text:light-dark(#22293A,#E9E6DC);--muted:light-dark(#4A5D78,#A9B6CB);--serif:"EB Garamond",Garamond,Georgia,serif;--sans:Inter,Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 var(--sans);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+.sky{background:radial-gradient(circle at 81% 19%,rgba(236,206,128,.55) 0,rgba(236,206,128,.18) 3.5%,transparent 9%),radial-gradient(ellipse 60% 55% at 72% 22%,rgba(91,127,184,.5) 0%,transparent 70%),radial-gradient(ellipse 70% 60% at 12% 88%,rgba(62,107,92,.45) 0%,transparent 70%),linear-gradient(175deg,#25385E 0%,var(--night) 55%,var(--deep) 100%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:20px;padding:18px clamp(16px,3vw,40px);color:var(--ivory);transition:background .3s,padding .3s;border-bottom:1px solid rgba(200,185,158,.25)}
+.top.solid{background:rgba(18,26,43,.94);padding-block:12px;backdrop-filter:blur(6px)}
+.brand{font:600 21px var(--serif);font-variant:small-caps;letter-spacing:.08em;text-decoration:none;white-space:nowrap;margin-right:auto}
+.menu{display:flex;gap:clamp(14px,1.8vw,26px);font-size:14px;font-weight:500;white-space:nowrap}
+.menu a{text-decoration:none;padding:10px 0}
+.menu a:hover{color:var(--sand)}
+.cv{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:20px;background:var(--sand);color:var(--night);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.lang{display:flex;font:500 13px var(--mono)}
+.lang button{min-width:44px;min-height:36px;border:1px solid var(--sand);background:transparent;color:var(--ivory);cursor:pointer;font:inherit}
+.lang button:first-child{border-radius:18px 0 0 18px}.lang button:last-child{border-radius:0 18px 18px 0}
+.lang button[aria-pressed=true]{background:var(--ivory);color:var(--night)}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--sand);border-radius:22px;background:transparent;color:var(--ivory);cursor:pointer}
+@media(max-width:1240px){.burger{display:inline-flex;align-items:center;justify-content:center}.menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:8px clamp(16px,3vw,40px) 18px;background:rgba(18,26,43,.97)}.menu.open{display:flex}.menu a{padding:12px 0;border-bottom:1px solid rgba(200,185,158,.2)}.cv{display:none}}
+</style>
+<header class="top" id="top">
+<a class="brand" href="#">Oscar Arias Espinoza</a>
+<nav class="menu" id="menu" aria-label="Main">
+<a href="about.html">About</a>
+<a href="archaeology.html">Archaeology</a>
+<a href="heritage.html">Cultural Heritage</a>
+<a href="#explore">Methods</a>
+<a href="#explore">Publications &amp; Talks</a>
+<a href="#explore">Service &amp; Media</a>
+<a href="#contact" class="only-mobile" hidden>CV &amp; Contact</a>
+</nav>
+<a class="cv" href="#contact">CV &amp; Contact</a>
+<div class="lang" role="group" aria-label="Language">
+<button type="button" data-lang="en" aria-pressed="true">EN</button>
+<button type="button" data-lang="es" aria-pressed="false">ES</button>
+</div>
+<button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+<svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M1 1h16M1 7h16M1 13h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+</button>
+</header>
+
+<style>
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;color:var(--ivory);text-align:center}
+.hero video,.hero .art,.hero .veil{position:absolute;inset:0;width:100%;height:100%}
+.hero video{object-fit:cover}
+.hero .veil{background:linear-gradient(180deg,rgba(0,0,0,.38) 0,rgba(0,0,0,0) 22%),radial-gradient(ellipse 58% 40% at 50% 52%,rgba(0,0,0,.30) 0,rgba(0,0,0,0) 72%)}
+.hero-in{text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.art .swirl path{stroke-dasharray:260 140;animation:drift 22s linear infinite}
+@keyframes drift{to{stroke-dashoffset:-400}}
+.hero-in{position:relative;padding:120px 20px 120px;max-width:1100px}
+.hero h1{margin:0 0 22px;font:600 clamp(44px,7.4vw,96px)/1 var(--serif);font-variant:small-caps;letter-spacing:.05em}
+.keys{margin:0 auto;max-width:860px;font:500 13px/1.9 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#E4DED0}
+.credit{position:absolute;left:clamp(16px,3vw,32px);bottom:clamp(24px,5vh,60px);max-width:min(70vw,760px);margin:0;font:italic 400 clamp(13px,1.1vw,16px)/1.35 var(--serif);color:rgba(245,244,239,.92);text-shadow:0 1px 6px rgba(0,0,0,.7);opacity:0;transition:opacity .5s;pointer-events:none;text-align:left}
+.credit.on{opacity:1}
+.pause{position:absolute;right:clamp(16px,3vw,32px);bottom:clamp(20px,5vh,56px);width:44px;height:44px;border-radius:22px;border:1px solid var(--sand);background:rgba(30,42,68,.6);color:var(--ivory);cursor:pointer;display:grid;place-items:center}
+
+</style>
+<section class="hero" aria-label="Introduction">
+<div class="art sky" aria-hidden="true">
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">
+<defs><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></defs>
+<g class="swirl" fill="none" stroke-linecap="round">
+<path d="M-40 300 C 180 220, 330 380, 560 300 S 900 190, 1120 280 S 1380 380, 1500 310" stroke="#8FA9D6" stroke-opacity=".24" stroke-width="2"/>
+<path d="M-40 345 C 200 270, 350 425, 580 345 S 920 240, 1140 327 S 1390 425, 1500 355" stroke="#C8B99E" stroke-opacity=".17" stroke-width="1.4"/>
+<path d="M-40 390 C 220 322, 370 470, 600 390 S 940 290, 1160 374 S 1400 470, 1500 400" stroke="#8FA9D6" stroke-opacity=".15" stroke-width="1.2"/>
+<path d="M1060 170 C 1100 120, 1200 120, 1220 170 S 1150 240, 1110 200 S 1140 150, 1170 170" stroke="#ECCE80" stroke-opacity=".3" stroke-width="1.6"/>
+<path d="M120 700 C 300 640, 420 760, 640 700 S 980 620, 1200 700 S 1400 760, 1500 720" stroke="#7FA393" stroke-opacity=".18" stroke-width="1.6"/>
+</g>
+<g fill="#F3E6C2"><circle cx="210" cy="130" r="1.6" opacity=".7"/><circle cx="420" cy="80" r="1.2" opacity=".55"/><circle cx="640" cy="150" r="1.4" opacity=".6"/><circle cx="860" cy="70" r="1.1" opacity=".5"/><circle cx="1320" cy="120" r="1.5" opacity=".65"/><circle cx="1000" cy="220" r="1" opacity=".45"/><circle cx="300" cy="240" r="1" opacity=".4"/><circle cx="1380" cy="280" r="1.2" opacity=".5"/><circle cx="520" cy="40" r="1" opacity=".5"/></g>
+<rect width="1440" height="900" filter="url(#grain)" opacity=".13" style="mix-blend-mode:overlay"/>
+</svg>
+</div>
+<video id="heroVideo" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="media/hero.mp4" type="video/mp4"></video>
+<div class="veil" aria-hidden="true"></div>
+<div class="hero-in">
+<h1>Oscar Arias Espinoza</h1>
+<p class="keys" data-es="Arqueología · Antropología · Ambiente · Patrimonio cultural · Estudios latinoamericanos">Archaeology · Anthropology · Environment · Cultural Heritage · Latin American Studies</p>
+</div>
+<p class="credit" id="credit" aria-live="off"></p>
+<button class="pause" id="pause" type="button" aria-label="Pause motion" aria-pressed="false">
+<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" id="pauseIcon"><rect x="2" y="1" width="3.5" height="12" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" fill="currentColor"/></svg>
+</button>
+</section>
+
+
+<style>
+.explore{max-width:1240px;margin:0 auto;padding:clamp(56px,8vw,96px) 20px}
+.explore-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:24px}
+.explore h2{margin:0;font:600 clamp(32px,4vw,44px)/1.05 var(--serif);color:light-dark(var(--night),#E9E6DC)}
+.explore-head p{margin:0;font-size:14px;font-style:italic;color:var(--muted)}
+.row{display:grid;gap:16px;margin-bottom:16px}
+.r1{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.r2{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.tile{position:relative;display:block;border-radius:6px;overflow:hidden;text-decoration:none;color:var(--ivory);background:var(--night)}
+.r1 .tile{aspect-ratio:16/10}.r2 .tile{aspect-ratio:4/3}.r3 .tile{aspect-ratio:21/9}
+.tile .pic{position:absolute;inset:0;transition:transform .6s ease}
+.tile .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile:hover .pic{transform:scale(1.04)}
+.tile .lbl{position:absolute;top:14px;left:16px;font-size:12px;opacity:.75}
+.tile .txt{position:absolute;left:0;right:0;bottom:0;min-height:25%;display:flex;flex-direction:column;justify-content:center;padding:10px 18px;background:rgba(30,42,68,.72);opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s}
+.tile:hover .txt,.tile:focus-visible .txt{opacity:1;transform:none}
+@media (hover:none){.tile .txt{opacity:1;transform:none}}
+.tile b{font:700 clamp(19px,1.8vw,23px)/1.15 var(--serif)}
+.tile span.k{font-size:13px;line-height:1.4;color:rgba(245,244,239,.78)}
+.c-sand{background:#A99C84}.c-sage{background:#6F7C6A}.c-blue{background:#3D5A80}
+.collage{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:3px;padding:3px}
+.collage i{display:block;position:relative;overflow:hidden;border-radius:2px;transform:translate(var(--x),var(--y)) scale(.42);opacity:.0;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),opacity .8s}
+.collage i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile.in .collage i{transform:none;opacity:1}
+</style>
+<section class="explore" id="explore">
+<div class="explore-head">
+<h2 data-es="Explorar">Explore</h2>
+<p data-es="Pasa el puntero sobre una imagen para ver la sección">Hover over an image to see the section</p>
+</div>
+<div class="row r1" id="r1"></div>
+<div class="row r2" id="r2"></div>
+<div class="row r1 r3" id="r3"></div>
+</section>
+
+<style>
+.contact{background:var(--night);color:var(--ivory)}
+.contact-in{max-width:1240px;margin:0 auto;padding:clamp(48px,7vw,80px) 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px 48px}
+.contact h2{margin:0 0 8px;font:600 clamp(30px,3.6vw,40px)/1.05 var(--serif)}
+.contact p{margin:0 0 6px;color:#E4DED0}
+.contact dt{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--sand);margin-top:14px}
+.contact dd{margin:4px 0 0;font-size:16px}
+.blank{color:rgba(245,244,239,.55);font-style:italic}
+footer{background:var(--deep);color:#C9C4B6;font-size:14px}
+footer div{max-width:1240px;margin:0 auto;padding:22px 20px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+footer .b{font:17px var(--serif);font-variant:small-caps;letter-spacing:.06em}
+</style>
+<section class="contact" id="contact">
+<div class="contact-in">
+<div>
+<h2>CV &amp; Contact</h2>
+<p data-es="Doctorado en Antropología, Tulane University, New Orleans.">PhD program in Anthropology, Tulane University, New Orleans.</p>
+</div>
+<dl>
+<dt data-es="Correo">Email</dt><dd><a href="mailto:oariasespinoza@tulane.edu">oariasespinoza@tulane.edu</a><br><a href="mailto:oscarariase@yahoo.com">oscarariase@yahoo.com</a></dd>
+<dt>ORCID</dt><dd><a href="https://orcid.org/0000-0002-0886-4095" target="_blank" rel="noopener">0000-0002-0886-4095</a></dd>
+</dl>
+<dl>
+<dt>CV</dt><dd class="blank" data-es="PDF por añadir">PDF to be added</dd>
+</dl>
+</div>
+</section>
+<footer><div><span class="b">Oscar Arias Espinoza</span><span>Department of Anthropology · Tulane University</span></div></footer>
+
+<script>
+{
+const tiles = {
+  r1: [
+    {t:'About', k:'Training, trajectory and approach', es:'Formación, trayectoria y enfoque', c:'c-sand', img:'img/about.jpg', lbl:'img/about.jpg', href:'about.html'},
+    {t:'Archaeology', k:'Environment and early societies · Ritual, social memory and power · Field projects in Peru and Ecuador', es:'Ambiente y sociedades tempranas · Ritual, memoria social y poder · Proyectos de campo en Perú y Ecuador', c:'c-blue', collage:true, href:'archaeology.html'}
+  ],
+  r2: [
+    {t:'Cultural Heritage & Community Engagement', href:'heritage.html', k:'Rural areas · Heritage education · Human rights · Museums and collections', es:'Zonas rurales · Educación patrimonial · Derechos humanos · Museos y colecciones', c:'c-sage', img:'img/heritage.jpg', lbl:'img/heritage.jpg'},
+    {t:'Methods & Approaches', k:'Spatial analysis · Material analysis · Stable isotopes, ZooMS, Bayesian analysis', es:'Análisis espacial · Análisis de materiales · Isótopos estables, ZooMS, análisis bayesiano', c:'c-sand', img:'img/methods.jpg', lbl:'img/methods.jpg'},
+    {t:'Publications & Talks', k:'Articles, chapters and conference papers', es:'Artículos, capítulos y ponencias', c:'c-blue', img:'img/publications.jpg', lbl:'img/publications.jpg'}
+  ],
+  r3: [
+    {t:'Service & Media', k:'Peer review · Media coverage', es:'Revisión de artículos · Cobertura en medios', c:'c-sage', img:'img/service.jpg', lbl:'img/service.jpg', pos:'50% 6%'},
+    {t:'CV & Contact', k:'CV, ORCID and email', es:'CV, ORCID y correo', c:'c-blue', img:'img/contact.jpg', lbl:'img/contact.jpg', href:'#contact'}
+  ]
+};
+const spots = [['-60%','-40%'],['10%','-70%'],['70%','-30%'],['-70%','50%'],['0%','80%'],['60%','60%']];
+const collage = () => '<div class="collage" aria-hidden="true">' + spots.map((s,i) =>
+  `<i class="${['c-sand','c-sage','c-blue'][i%3]}" style="--x:${s[0]};--y:${s[1]};transition-delay:${i*90}ms"><img src="img/collage-${i+1}.jpg" alt="" onerror="this.remove()"></i>`).join('') + '</div>';
+const tile = d => `<a class="tile" href="${d.href||'#explore'}">
+  <div class="pic ${d.c}">${d.collage ? collage() : `<span class="lbl">${d.lbl}</span><img src="${d.img}" alt="" style="object-position:${d.pos||'50% 50%'}" onerror="this.remove()">`}</div>
+  <div class="txt"><b>${d.t}</b><span class="k" data-es="${d.es}">${d.k}</span></div></a>`;
+for (const id in tiles) document.getElementById(id).innerHTML = tiles[id].map(tile).join('');
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.35});
+document.querySelectorAll('.tile').forEach(t => { if (t.querySelector('.collage')) io.observe(t); });
+
+const setLang = l => {
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-es]').forEach(el => {
+    if (!el.dataset.en) el.dataset.en = el.textContent;
+    el.textContent = l === 'es' ? el.dataset.es : el.dataset.en;
+  });
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  try { localStorage.setItem('oae-lang', l); } catch (e) {}
+};
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+let saved = 'en'; try { saved = localStorage.getItem('oae-lang') || 'en'; } catch (e) {}
+if (saved === 'es') setLang('es');
+
+const top = document.getElementById('top');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const onScroll = () => top.classList.toggle('solid', scrollY > 40);
+addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+const burger = document.getElementById('burger');
+const menu = document.getElementById('menu');
+const mobileCv = menu.querySelector('.only-mobile');
+const syncMobile = () => { mobileCv.hidden = innerWidth > 1240; };
+syncMobile(); addEventListener('resize', syncMobile);
+burger.addEventListener('click', () => {
+  const open = menu.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open);
+  burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+});
+menu.addEventListener('click', e => { if (e.target.tagName === 'A') { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); } });
+
+const video = document.getElementById('heroVideo');
+// photo credits for the hero video (start and end in seconds)
+const credits = [
+  {a:2.96, b:6.52, en:'Photo: PIACCdH · Programa de Investigación Arqueológica y Conservación Chavín de Huántar', es:'Foto: PIACCdH · Programa de Investigación Arqueológica y Conservación Chavín de Huántar'},
+  {a:23.68, b:27.24, en:'Ucuyaya, Cerro Narrío', es:'Ucuyaya, Cerro Narrío'},
+  {a:53.28, b:56.9, en:'Photo: DDC Cajamarca · Ministerio de Cultura del Perú', es:'Foto: DDC Cajamarca · Ministerio de Cultura del Perú'}
+];
+const creditEl = document.getElementById('credit');
+const tickCredit = () => {
+  if (!video.isConnected) { creditEl.classList.remove('on'); return; }
+  const t = video.currentTime, c = credits.find(c => t >= c.a + .3 && t <= c.b - .3);
+  if (c) creditEl.textContent = document.documentElement.lang === 'es' ? c.es : c.en;
+  creditEl.classList.toggle('on', !!c);
+};
+video.addEventListener('timeupdate', tickCredit);
+video.addEventListener('error', () => video.remove(), true);
+video.querySelector('source').addEventListener('error', () => video.remove());
+if (still.matches) { try { video.pause(); } catch (e) {} }
+const pause = document.getElementById('pause');
+let paused = false;
+pause.addEventListener('click', () => {
+  paused = !paused;
+  pause.setAttribute('aria-pressed', paused);
+  pause.setAttribute('aria-label', paused ? 'Play motion' : 'Pause motion');
+  document.querySelectorAll('.swirl path').forEach(p => p.style.animationPlayState = paused ? 'paused' : 'running');
+  if (video.isConnected) { paused ? video.pause() : video.play().catch(() => {}); }
+  document.getElementById('pauseIcon').innerHTML = paused
+    ? '<path d="M3 1.5v11l9-5.5z" fill="currentColor"/>'
+    : '<rect x="2" y="1" width="3.5" height="12" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" fill="currentColor"/>';
+});
+}
+</script>
+</body>
+</html>
