@@ -171,6 +171,48 @@ footer .b{font:17px var(--serif);font-variant:small-caps;letter-spacing:.06em}
 .refs a{color:light-dark(#3D5A80,var(--sand));text-underline-offset:3px;word-break:break-all}
 .refs .pl{display:inline-block;margin-top:4px;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 @media(max-width:560px){.refs li{grid-template-columns:1fr}}
+
+/* service v2 */
+.lead-m{margin:0 0 16px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sand);border-radius:8px;padding:clamp(20px,2.8vw,30px) clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:8px}
+.lead-m .when{margin:0;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:light-dark(#3D5A80,var(--sand))}
+.block .lead-m h3{margin:0;padding:0;border:0;font:600 clamp(24px,2.6vw,32px)/1.15 var(--serif);letter-spacing:0;text-transform:none;color:var(--head);text-wrap:balance}
+.lead-m .by{margin:0;font-size:14.5px;color:var(--muted)}
+.lead-m blockquote{margin:6px 0 0;font:italic 400 clamp(19px,1.9vw,23px)/1.4 var(--serif);color:var(--text)}
+.lead-m .go{font:500 13px var(--sans);color:light-dark(#3D5A80,var(--sand));text-underline-offset:3px}
+.eng{padding-top:clamp(40px,6vw,64px)}
+.eng .sec-h,.block .sec-h{margin-bottom:clamp(16px,2.4vw,24px)}
+.g5{grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:0}
+.g5 figure.big{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
+.g5 figure.big .zoom{flex:1;position:relative;min-height:0}
+.g5 figure.big img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+.g5 figure.tv img{object-position:50% 35%}
+.g5 .cap{font-size:14px}
+@media(max-width:900px){.g5{grid-template-columns:repeat(2,minmax(0,1fr))}.g5 figure.big{grid-row:auto}.g5 figure.big .zoom{position:static}.g5 figure.big img{position:static;aspect-ratio:16/10}}
+@media(max-width:520px){.g5{gap:10px}.g5 .cap{font-size:13px}}
+.mfeat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.mfeat{grid-template-columns:1fr}}
+.mf{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--sand);border-radius:8px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.mf .when{margin:0;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:light-dark(#3D5A80,var(--sand))}
+.block .mf h3{margin:0;padding:0;border:0;font:600 clamp(21px,2vw,25px)/1.2 var(--serif);letter-spacing:0;text-transform:none;color:var(--head)}
+.mf .what{margin:0;font:400 16px/1.5 var(--serif)}
+.mf .gos{margin:auto 0 0;padding-top:8px;font:500 13px var(--sans);color:var(--muted)}
+.mf .gos a{color:light-dark(#3D5A80,var(--sand));text-underline-offset:3px}
+.mf .go{margin-top:auto;padding-top:8px;font:500 13px var(--sans);color:light-dark(#3D5A80,var(--sand));text-underline-offset:3px}
+.mlist,.slist{list-style:none;margin:16px 0 0;padding:0}
+.mlist li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:2px 16px;padding:10px 0;border-top:1px solid var(--line)}
+.mlist time,.slist time{font:500 12px/1.9 var(--mono);color:light-dark(#3D5A80,var(--sand))}
+.mlist b,.slist b{display:block;font:600 16.5px/1.35 var(--serif);color:var(--head)}
+.mlist span,.slist span{display:block;font:400 15.5px/1.45 var(--serif);color:var(--muted)}
+.mlist a{color:light-dark(#3D5A80,var(--sand));text-underline-offset:3px}
+@media(max-width:560px){.mlist li{grid-template-columns:1fr}}
+.srv{padding-bottom:clamp(48px,7vw,80px)}
+.scols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px}
+@media(max-width:900px){.scols{grid-template-columns:1fr}}
+.block h3.cat{margin:0 0 4px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+@media(max-width:900px){.scols>div+div h3.cat{margin-top:24px}}
+.slist{margin-top:0}
+.slist li{padding:10px 0;border-bottom:1px solid var(--line)}
+.slist time{display:block;line-height:1.4}
 </style>
 </head>
 <body>
@@ -200,64 +242,55 @@ footer .b{font:17px var(--serif);font-variant:small-caps;letter-spacing:.06em}
 <div class="banner-in">
 <p class="eyebrow" data-es="Servicio">Service</p>
 <h1 data-es="Servicio y medios">Service &amp; Media</h1>
-<p class="sub" data-es="Revisión de artículos, gestión académica y difusión de la investigación en medios del Perú y del Ecuador.">Peer review, academic administration, and the communication of research through media in Peru and Ecuador.</p>
+<p class="sub" data-es="Servicio a la comunidad académica y comunicación pública de la arqueología.">Service to the academic community and public communication of archaeology.</p>
 </div>
 </section>
 
 <main>
 <div class="wrap">
-<ul class="reach" aria-label="Summary">
-<li data-html data-es="&lt;b&gt;Perú · Ecuador&lt;/b&gt;Revistas para las que he revisado"><b>Peru · Ecuador</b>Journals I have reviewed for</li>
-<li data-html data-es="&lt;b&gt;TV · Radio · Prensa&lt;/b&gt;Medios en el Perú y el Ecuador"><b>TV · Radio · Press</b>Media in Peru and Ecuador</li>
-<li data-html data-es="&lt;b&gt;Society for American Archaeology&lt;/b&gt;Miembro"><b>Society for American Archaeology</b>Member</li>
-</ul>
-
-<section class="block" aria-labelledby="srv-h">
-<h2 id="srv-h" class="sec-h" data-es="Servicio académico">Academic service</h2>
-<p class="sec-sub" data-es="Revisión de artículos, comités editoriales y gestión universitaria.">Peer review, editorial committees and university administration.</p>
-<h3 data-es="Revisión de artículos y comités editoriales">Peer review and editorial committees</h3>
-<ul class="refs">
-<li><time>2026</time><div><p data-html data-es="Revisor. <i>Discursos del Sur. Revista de teoría crítica en Ciencias Sociales</i>, Universidad Nacional Mayor de San Marcos.">Reviewer. <i>Discursos del Sur. Revista de teoría crítica en Ciencias Sociales</i>, Universidad Nacional Mayor de San Marcos.</p><span class="pl" data-es="Lima · Perú">Lima · Peru</span></div></li>
-<li><time>2025</time><div><p data-html data-es="Revisor. <i>STRATA, revista ecuatoriana de arqueología y paleontología</i>, Instituto Nacional de Patrimonio Cultural (INPC), Ministerio de Cultura del Ecuador.">Reviewer. <i>STRATA, revista ecuatoriana de arqueología y paleontología</i>, National Institute of Cultural Heritage (INPC), Ministry of Culture of Ecuador.</p><span class="pl" data-es="Ecuador">Ecuador</span></div></li>
-<li><time>2024</time><div><p data-html data-es="Miembro del comité científico. <i>Revista Historia y Región</i>.">Member of the scientific committee. <i>Revista Historia y Región</i>.</p><span class="pl" data-es="Perú">Peru</span></div></li>
-</ul>
-<h3 data-es="Gestión académica">Academic administration</h3>
-<ul class="refs">
-<li><time>2022</time><div><p data-html data-es="Coordinador general, Unidad de Posgrado de la Facultad de Ciencias Sociales, Universidad Nacional Mayor de San Marcos.">General coordinator, Graduate School of Social Sciences (Unidad de Posgrado), Universidad Nacional Mayor de San Marcos.</p><span class="pl" data-es="Lima · Perú">Lima · Peru</span></div></li>
-<li><time>2020–21</time><div><p data-html data-es="Coordinador de diplomaturas y cursos de especialización, Unidad de Posgrado de la Facultad de Ciencias Sociales, Universidad Nacional Mayor de San Marcos.">Coordinator of diploma and specialization programs, Graduate School of Social Sciences, Universidad Nacional Mayor de San Marcos.</p><span class="pl" data-es="Lima · Perú">Lima · Peru</span></div></li>
-</ul>
-<h3 data-es="Membresías">Memberships</h3>
-<ul class="refs">
-<li><time>Member</time><div><p data-html data-es="Society for American Archaeology (SAA).">Society for American Archaeology (SAA).</p><span class="pl" data-es="EE. UU.">USA</span></div></li>
-<li><time>Member</time><div><p data-html data-es="Instituto Seminario de Historia Rural Andina, Facultad de Ciencias Sociales, Universidad Nacional Mayor de San Marcos.">Instituto Seminario de Historia Rural Andina, Faculty of Social Sciences, Universidad Nacional Mayor de San Marcos.</p><span class="pl" data-es="Lima · Perú">Lima · Peru</span></div></li>
-</ul>
-</section>
-
-<section class="block" aria-labelledby="med-h">
-<h2 id="med-h" class="sec-h" data-es="En los medios">In the media</h2>
-<p class="sec-sub" data-es="Entrevistas, reportajes y notas de prensa sobre las investigaciones.">Interviews, reports and press coverage of the research.</p>
-<ul class="refs">
-<li><time>2026</time><div><p data-html data-es="Nota de prensa. Visión Noticias Jaén: «Pomahuaca: tras dos décadas de excavaciones, el complejo arqueológico de Ingatambo revela vestigios de hasta 4 mil años» (27 de agosto).">News report. Visión Noticias Jaén: “Pomahuaca: tras dos décadas de excavaciones, el complejo arqueológico de Ingatambo revela vestigios de hasta 4 mil años” (27 August).</p><span class="pl" data-es="Jaén · Perú">Jaén · Peru</span></div></li>
-<li><time>2025</time><div><p data-html data-es="Cobertura de prensa del estudio sobre plantas psicoactivas en Chavín de Huántar (Rick et al. 2025, <i>PNAS</i>), en el que participé: nota de prensa del Ministerio de Cultura del Perú y notas en medios nacionales. <a href=&quot;https://www.gob.pe/institucion/cultura/noticias/1166614-ancash-hallazgo-arqueologico-en-chavin-de-huantar-revela-uso-ritual-de-plantas-psicoactivas-hace-mas-de-2-800-anos&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>www.gob.pe</a>">Press coverage of the study of psychoactive plants at Chavín de Huántar (Rick et al. 2025, <i>PNAS</i>), in which I took part: press release by the Ministry of Culture of Peru and reports in national media. <a href="https://www.gob.pe/institucion/cultura/noticias/1166614-ancash-hallazgo-arqueologico-en-chavin-de-huantar-revela-uso-ritual-de-plantas-psicoactivas-hace-mas-de-2-800-anos" target="_blank" rel="noopener">www.gob.pe</a></p><span class="pl" data-es="Perú">Peru</span></div></li>
-<li><time>2023</time><div><p data-html data-es="Reportaje televisivo. TV Perú, programa “Ñuqanchik”: investigación y trabajo comunitario del PIAHMA en Jaén, Cajamarca (3 de octubre de 2023). <a href=&quot;https://www.youtube.com/watch?v=679y27KIMhw&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>www.youtube.com</a>">Television report. TV Perú, program “Ñuqanchik”: PIAHMA research and community work in Jaén, Cajamarca (3 October 2023). <a href="https://www.youtube.com/watch?v=679y27KIMhw" target="_blank" rel="noopener">www.youtube.com</a></p><span class="pl" data-es="Perú">Peru</span></div></li>
-<li><time>2022</time><div><p data-html data-es="Nota periodística. Agencia Andina: “Cajamarca: misión japonesa inicia trabajos de investigación en tres sitios arqueológicos” (30 de marzo de 2022). <a href=&quot;https://andina.pe/agencia/noticia-cajamarca-mision-japonesa-inicia-trabajos-investigacion-tres-sitios-arqueologicos-886659.aspx&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>andina.pe</a>">News article. Agencia Andina: “Cajamarca: misión japonesa inicia trabajos de investigación en tres sitios arqueológicos” (30 March 2022). <a href="https://andina.pe/agencia/noticia-cajamarca-mision-japonesa-inicia-trabajos-investigacion-tres-sitios-arqueologicos-886659.aspx" target="_blank" rel="noopener">andina.pe</a></p><span class="pl" data-es="Perú">Peru</span></div></li>
-<li><time>2022</time><div><p data-html data-es="Entrevista. Televisión local, programa de noticias “Cajamarca Opina”: investigaciones arqueológicas en Cajamarca (22 de marzo de 2022).">Interview. Local television, news program “Cajamarca Opina”: archaeological research in Cajamarca (22 March 2022).</p><span class="pl" data-es="Cajamarca · Perú">Cajamarca · Peru</span></div></li>
-<li><time>2021</time><div><p data-html data-es="Entrevista. TV Perú, programa “Aprendo en Casa”: la cerámica prehispánica, producción y características (22 de julio de 2021).">Interview. TV Perú, program “Aprendo en Casa”: pre-Hispanic ceramics, production and characteristics (22 July 2021).</p><span class="pl" data-es="Perú">Peru</span></div></li>
-<li><time>2019</time><div><p data-html data-es="Entrevista radial. La Voz de Ingapirca, “Informativo El Periódico de Hoy”: historia y arqueología en el valle del Cañar (5 de septiembre de 2019).">Radio interview. La Voz de Ingapirca, “Informativo El Periódico de Hoy”: history and archaeology in the Cañar Valley (5 September 2019).</p><span class="pl" data-es="Cañar · Ecuador">Cañar · Ecuador</span></div></li>
-</ul>
-</section>
-
-<section class="block" aria-labelledby="gal-h" style="padding-bottom:0">
-<h2 id="gal-h" class="sec-h" data-es="Imágenes">Images</h2>
-<div class="gallery">
-<figure><button type="button" class="zoom" aria-label="Enlarge photo"><img src="img/media/media-02.jpg" alt="Oscar Arias Espinoza interviewed on television, with a sign language interpreter" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption class="cap" data-es="Entrevista televisiva">Television interview</figcaption></figure>
-<figure><button type="button" class="zoom" aria-label="Enlarge photo"><img src="img/talks/talks-08-dia-arqueologo.jpg" alt="Round table on stage for Peruvian Archaeologist’s Day" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption class="cap" data-es="Mesa redonda “El rol del arqueólogo: gestión y desafíos”, Ministerio de Cultura del Perú (2025)">Round table “El rol del arqueólogo: gestión y desafíos”, Ministry of Culture of Peru (2025)</figcaption></figure>
-<figure><button type="button" class="zoom" aria-label="Enlarge photo"><img src="img/media/media-01.jpg" alt="Oscar Arias Espinoza receiving the Charles Stanish Award at the Society for American Archaeology annual meeting" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption class="cap" data-es="Recibiendo el Premio Charles Stanish de la Society for American Archaeology (2023)">Receiving the Charles Stanish Award, Society for American Archaeology (2023)</figcaption></figure>
-<figure><button type="button" class="zoom" aria-label="Enlarge photo"><img src="img/media/media-05-tvperu-2023.jpg" alt="TV Perú news screen showing students visiting an archaeological site in Cajamarca" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption class="cap" data-es="TV Perú Noticias: estudiantes visitan un sitio arqueológico en Cajamarca (PIAHMA, 2023)">TV Perú Noticias: students visit an archaeological site in Cajamarca (PIAHMA, 2023)</figcaption></figure>
-<figure class="map"><button type="button" class="zoom" aria-label="Enlarge photo"><img src="img/media/media-04-vision-jaen.jpg" alt="Social media post by Visión Noticias Jaén about the Ingatambo excavations" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption class="cap" data-es="Visión Noticias Jaén: nota sobre las excavaciones en Ingatambo, Pomahuaca">Visión Noticias Jaén: report on the Ingatambo excavations, Pomahuaca</figcaption></figure>
+<section class="block eng" aria-labelledby="eng-h">
+<h2 class="sec-h" id="eng-h" data-es="Divulgación y actividades académicas">Public engagement and academic activities</h2>
+<div class="gallery g5">
+<figure class="big"><button type="button" class="zoom" aria-label="Enlarge photo"><img src="img/talks/talks-08-dia-arqueologo.jpg" alt="Round table on stage for Peruvian Archaeologist’s Day" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption class="cap" data-es="Mesa redonda, Ministerio de Cultura del Perú (2025)">Round table, Ministry of Culture of Peru (2025)</figcaption></figure>
+<figure class="tv"><button type="button" class="zoom" aria-label="Enlarge photo"><img src="img/media/media-02.jpg" alt="Oscar Arias Espinoza interviewed on television, with a sign language interpreter" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption class="cap" data-es="Entrevista televisiva">Television interview</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge photo"><img src="img/media/media-01.jpg" alt="Oscar Arias Espinoza receiving the Charles Stanish Award at the Society for American Archaeology annual meeting" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption class="cap" data-es="Premio Charles Stanish, SAA (2023)">Charles Stanish Award, SAA (2023)</figcaption></figure>
+<figure><button type="button" class="zoom" aria-label="Enlarge photo"><img src="img/media/media-05-tvperu-2023.jpg" alt="TV Perú news screen showing students visiting an archaeological site in Cajamarca" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption class="cap" data-es="TV Perú Noticias: visita escolar a un sitio del PIAHMA (2023)">TV Perú Noticias: school visit to a PIAHMA site (2023)</figcaption></figure>
+<figure class="map"><button type="button" class="zoom" aria-label="Enlarge photo"><img src="img/media/media-04-vision-jaen.jpg" alt="Social media post by Visión Noticias Jaén about the Ingatambo excavations" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption class="cap" data-es="Visión Noticias Jaén: Ingatambo (2026)">Visión Noticias Jaén: Ingatambo (2026)</figcaption></figure>
 </div>
 <dialog class="lb" id="lb" aria-label="Photo viewer"><button type="button" class="lb-x" aria-label="Close">×</button><button type="button" class="lb-p" aria-label="Previous">‹</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="lb-n" aria-label="Next">›</button></dialog>
 </section>
+<section class="block" aria-labelledby="med-h">
+<h2 class="sec-h" id="med-h" data-es="En los medios">Media coverage</h2>
+<article class="lead-m"><p class="when" data-es="Science · Reportaje · 10 de septiembre de 2026">Science · News feature · 10 September 2026</p><h3 data-es="High culture: How psychoactive substances helped spur Andean civilization">High culture: How psychoactive substances helped spur Andean civilization</h3><p class="by" data-es="Por Andrew Lawler. Sobre las excavaciones en Chavín de Huántar y el análisis de los tubos de hueso, que diseñé y dirigí.">By Andrew Lawler. On the Chavín de Huántar excavations and the analysis of the bone tubes, which I designed and directed.</p><blockquote data-es="«It was crazy, we started to find all this material, including 21 bone tubes.»">“It was crazy, we started to find all this material, including 21 bone tubes.”</blockquote><a class="go" href="https://www.science.org/content/article/mind-altering-drugs-played-key-role-rise-andean-civilization" target="_blank" rel="noopener" data-es="Leer en Science ↗">Read in Science ↗</a></article>
+<div class="mfeat">
+<article class="mf"><p class="when" data-es="3 de octubre de 2023">3 October 2023</p><h3 data-es="TV Perú · Ñuqanchik">TV Perú · Ñuqanchik</h3><p class="what" data-es="Reportaje televisivo sobre la investigación y el trabajo comunitario del PIAHMA en Jaén, Cajamarca.">Television report on PIAHMA research and community work in Jaén, Cajamarca.</p><a class="go" href="https://www.youtube.com/watch?v=679y27KIMhw" target="_blank" rel="noopener" data-es="Ver en YouTube ↗">Watch on YouTube ↗</a></article>
+<article class="mf"><p class="when" data-es="2025">2025</p><h3 data-es="Ministerio de Cultura del Perú">Ministry of Culture of Peru</h3><p class="what" data-es="Nota de prensa y cobertura en medios nacionales del estudio sobre plantas psicoactivas en Chavín de Huántar (Rick et al. 2025, PNAS), del que soy coautor.">Press release and national media coverage of the psychoactive plants study at Chavín de Huántar (Rick et al. 2025, PNAS), which I co-authored.</p><a class="go" href="https://www.gob.pe/institucion/cultura/noticias/1166614-ancash-hallazgo-arqueologico-en-chavin-de-huantar-revela-uso-ritual-de-plantas-psicoactivas-hace-mas-de-2-800-anos" target="_blank" rel="noopener" data-es="Leer la nota de prensa ↗">Read the press release ↗</a></article>
+<article class="mf"><p class="when" data-es="27 de agosto de 2026">27 August 2026</p><h3 data-es="Visión Noticias Jaén">Visión Noticias Jaén</h3><p class="what" data-es="«Pomahuaca: tras dos décadas de excavaciones, el complejo arqueológico de Ingatambo revela vestigios de hasta 4 mil años.»">“Pomahuaca: tras dos décadas de excavaciones, el complejo arqueológico de Ingatambo revela vestigios de hasta 4 mil años.”</p></article>
+</div>
+<ul class="mlist">
+<li><time>2022</time><div><b data-es="Agencia Andina">Agencia Andina</b><span data-html data-es="Nota periodística: “Cajamarca: misión japonesa inicia trabajos de investigación en tres sitios arqueológicos” (30 de marzo). &lt;a href=&quot;https://andina.pe/agencia/noticia-cajamarca-mision-japonesa-inicia-trabajos-investigacion-tres-sitios-arqueologicos-886659.aspx&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;andina.pe&lt;/a&gt;">News article: “Cajamarca: misión japonesa inicia trabajos de investigación en tres sitios arqueológicos” (30 March). <a href="https://andina.pe/agencia/noticia-cajamarca-mision-japonesa-inicia-trabajos-investigacion-tres-sitios-arqueologicos-886659.aspx" target="_blank" rel="noopener">andina.pe</a></span></div></li>
+<li><time>2022</time><div><b data-es="Cajamarca Opina, televisión local">Cajamarca Opina, local television</b><span data-html data-es="Entrevista sobre investigaciones arqueológicas en Cajamarca (22 de marzo).">Interview on archaeological research in Cajamarca (22 March).</span></div></li>
+<li><time>2021</time><div><b data-es="TV Perú · Aprendo en Casa">TV Perú · Aprendo en Casa</b><span data-html data-es="Entrevista sobre la cerámica prehispánica, producción y características (22 de julio).">Interview on pre-Hispanic ceramics, production and characteristics (22 July).</span></div></li>
+<li><time>2019</time><div><b data-es="La Voz de Ingapirca, Cañar, Ecuador">La Voz de Ingapirca, Cañar, Ecuador</b><span data-html data-es="Entrevista radial sobre historia y arqueología en el valle del Cañar, “Informativo El Periódico de Hoy” (5 de septiembre).">Radio interview on history and archaeology in the Cañar Valley, “Informativo El Periódico de Hoy” (5 September).</span></div></li>
+</ul></section>
+<section class="block srv" aria-labelledby="srv-h">
+<h2 class="sec-h" id="srv-h" data-es="Servicio académico">Academic service</h2>
+<div class="scols">
+<div><h3 class="cat" data-es="Revisión y servicio editorial">Peer review and editorial service</h3><ul class="slist">
+<li><time>2026</time><b data-es="Revisor">Reviewer</b><span data-html data-es="&lt;i&gt;Discursos del Sur&lt;/i&gt;, UNMSM, Perú"><i>Discursos del Sur</i>, UNMSM, Peru</span></li>
+<li><time>2025</time><b data-es="Revisor">Reviewer</b><span data-html data-es="&lt;i&gt;STRATA&lt;/i&gt;, INPC, Ministerio de Cultura del Ecuador"><i>STRATA</i>, INPC, Ministry of Culture of Ecuador</span></li>
+<li><time>2025</time><b data-es="Revisor">Reviewer</b><span data-html data-es="&lt;i&gt;Comechingonia&lt;/i&gt;, Universidad Nacional de Córdoba, Argentina"><i>Comechingonia</i>, Universidad Nacional de Córdoba, Argentina</span></li>
+<li><time>2024</time><b data-es="Miembro del comité científico">Scientific committee member</b><span data-html data-es="&lt;i&gt;Revista Historia y Región&lt;/i&gt;, Perú"><i>Revista Historia y Región</i>, Peru</span></li>
+</ul></div>
+<div><h3 class="cat" data-es="Gestión académica">Academic administration</h3><ul class="slist">
+<li><time>2022</time><b data-es="Coordinador general">General coordinator</b><span data-html data-es="Unidad de Posgrado de Ciencias Sociales, UNMSM">Graduate School of Social Sciences, UNMSM</span></li>
+<li><time>2020–21</time><b data-es="Coordinador de diplomaturas y cursos de especialización">Coordinator, diploma and specialization programs</b><span data-html data-es="Unidad de Posgrado de Ciencias Sociales, UNMSM">Graduate School of Social Sciences, UNMSM</span></li>
+</ul></div>
+<div><h3 class="cat" data-es="Membresías">Memberships</h3><ul class="slist">
+<li><b data-es="Society for American Archaeology (SAA)">Society for American Archaeology (SAA)</b><span data-html data-es="EE. UU.">USA</span></li>
+<li><b data-es="Instituto Seminario de Historia Rural Andina">Instituto Seminario de Historia Rural Andina</b><span data-html data-es="Facultad de Ciencias Sociales, UNMSM">Faculty of Social Sciences, UNMSM</span></li>
+</ul></div>
+</div></section>
 </div>
 </main>
 
