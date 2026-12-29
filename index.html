@@ -20,6 +20,7 @@ a{color:inherit}
 .sky{background:radial-gradient(circle at 81% 19%,rgba(236,206,128,.55) 0,rgba(236,206,128,.18) 3.5%,transparent 9%),radial-gradient(ellipse 60% 55% at 72% 22%,rgba(91,127,184,.5) 0%,transparent 70%),radial-gradient(ellipse 70% 60% at 12% 88%,rgba(62,107,92,.45) 0%,transparent 70%),linear-gradient(175deg,#25385E 0%,var(--night) 55%,var(--deep) 100%)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="preload" as="image" href="media/hero-poster.jpg">
 </head>
 <body>
 
@@ -90,7 +91,7 @@ a{color:inherit}
 <rect width="1440" height="900" filter="url(#grain)" opacity=".13" style="mix-blend-mode:overlay"/>
 </svg>
 </div>
-<video id="heroVideo" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="media/hero.mp4" type="video/mp4"></video>
+<video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="media/hero-poster.jpg" aria-hidden="true"><source src="media/hero.mp4" type="video/mp4"></video>
 <div class="veil" aria-hidden="true"></div>
 <div class="hero-in">
 <h1>Oscar Arias Espinoza</h1>
